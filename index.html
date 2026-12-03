@@ -147,6 +147,57 @@ nav button.active::after {
     visibility: hidden;
 }
 
+/* NOTEBOOK */
+
+.notebook {
+    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 48px;
+    align-items: start;
+}
+
+.notebook.visible {
+    display: grid;
+}
+
+.notebook-entry {
+    min-width: 0;
+}
+
+.notebook-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: opacity .3s ease;
+}
+
+.notebook-image:hover {
+    opacity: .88;
+}
+
+.notebook-image:focus-visible {
+    outline: 1px solid var(--fg);
+    outline-offset: 5px;
+}
+
+.notebook-entry h2 {
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.notebook-entry p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    max-width: 520px;
+}
+
 /* FOOTER */
 
 footer {
@@ -252,14 +303,15 @@ footer {
         padding-right: 4%;
     }
 
-    .gallery {
+    .gallery,
+    .notebook {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 20px;
         row-gap: 35px;
     }
 }
 
-/* MOBILE — ONE COLUMN */
+/* MOBILE */
 
 @media (max-width: 600px) {
     body {
@@ -293,14 +345,20 @@ footer {
         display: none;
     }
 
-    .gallery {
+    .gallery,
+    .notebook {
         grid-template-columns: 1fr;
         column-gap: 0;
         row-gap: 22px;
     }
 
-    .artwork:hover img {
+    .artwork:hover img,
+    .notebook-image:hover {
         opacity: 1;
+    }
+
+    .notebook-entry h2 {
+        margin-top: 11px;
     }
 
     footer {
@@ -383,9 +441,15 @@ footer {
 
     <button data-category="gestures"
             aria-pressed="false">Gestures</button>
+
+    <button data-category="notebook"
+            aria-pressed="false">Notebook</button>
 </nav>
 
-<main class="gallery" id="gallery"></main>
+<main>
+    <section class="gallery" id="gallery"></section>
+    <section class="notebook" id="notebook"></section>
+</main>
 
 <footer>
     <p>All work shown here has been done without generative AI.</p>
@@ -437,7 +501,39 @@ const categories = {
     }
 };
 
+// NOTEBOOK POSTS
+// Number 1 is the oldest. New posts get the next number.
+// The Notebook automatically displays the highest number first.
+
+const notebookData = {
+    first: 4,
+    last: 1,
+
+    posts: {
+        1: {
+            title: "Mushroom picking",
+            text: "My roomates went mushroom picking. Looks delicious!"
+        },
+
+        2: {
+            title: "Painting study",
+            text: "A study after Sargent to learn about edges. Happy with the palette so far!"
+        },
+
+        3: {
+            title: "Crystals Clay",
+            text: "I bought some second-hand Monster Clay. This is my second attempt, sculpting these quartz crystals. I guess I'm missing the rock shops of Arkansas, USA."
+        },
+
+        4: {
+            title: "The soap dish",
+            text: "Here's the soap dish, which looks like an artefact from a forgotten civilisation!"
+        }
+    }
+};
+
 const gallery = document.getElementById("gallery");
+const notebook = document.getElementById("notebook");
 const filters = document.querySelectorAll("#filters button");
 
 const lightbox = document.getElementById("lightbox");
@@ -450,7 +546,7 @@ let previousFocus = null;
 
 const closeButton = document.getElementById("close");
 
-// GENERATE IMAGE PATHS
+// GENERATE PORTFOLIO IMAGE PATHS
 
 function getImages(category) {
     const data = categories[category];
@@ -466,7 +562,7 @@ function getImages(category) {
     return images;
 }
 
-// RENDER GALLERY
+// RENDER PORTFOLIO GALLERY
 
 function renderGallery(category = "all") {
     gallery.innerHTML = "";
@@ -492,7 +588,8 @@ function renderGallery(category = "all") {
 
         container.tabIndex = 0;
         container.setAttribute("role", "button");
-        container.setAttribute("aria-label",
+        container.setAttribute(
+            "aria-label",
             `View ${item.category} artwork ${item.src.split("/").pop()}`
         );
 
@@ -527,6 +624,78 @@ function renderGallery(category = "all") {
     });
 }
 
+// RENDER NOTEBOOK
+
+let notebookImages = [];
+
+function renderNotebook() {
+    notebook.innerHTML = "";
+    notebookImages = [];
+
+    for (let i = notebookData.first; i >= notebookData.last; i--) {
+
+        const post = notebookData.posts[i];
+
+        if (!post) continue;
+
+        const item = {
+            category: "notebook",
+            src: `notebook/${i}.webp`,
+            title: post.title,
+            text: post.text
+        };
+
+        notebookImages.push(item);
+
+        const entry = document.createElement("article");
+        entry.className = "notebook-entry";
+
+        const img = document.createElement("img");
+        img.className = "notebook-image";
+        img.src = item.src;
+        img.alt = post.title;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-label", `Open ${post.title}`);
+
+        const title = document.createElement("h2");
+        title.textContent = post.title;
+
+        const text = document.createElement("p");
+        text.textContent = post.text;
+
+        entry.appendChild(img);
+        entry.appendChild(title);
+        entry.appendChild(text);
+
+        notebook.appendChild(entry);
+
+        function openItem() {
+            currentImages = notebookImages;
+            currentIndex = notebookImages.indexOf(item);
+            openLightbox();
+        }
+
+        img.addEventListener("click", openItem);
+
+        img.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openItem();
+            }
+        });
+
+        img.addEventListener("error", () => {
+            entry.remove();
+            notebookImages = notebookImages.filter(
+                image => image !== item
+            );
+        });
+    }
+}
+
 // CATEGORY FILTERS
 
 filters.forEach(button => {
@@ -540,7 +709,16 @@ filters.forEach(button => {
         button.classList.add("active");
         button.setAttribute("aria-pressed", "true");
 
-        renderGallery(button.dataset.category);
+        const category = button.dataset.category;
+
+        if (category === "notebook") {
+            gallery.style.display = "none";
+            notebook.classList.add("visible");
+        } else {
+            notebook.classList.remove("visible");
+            gallery.style.display = "grid";
+            renderGallery(category);
+        }
     });
 });
 
@@ -575,7 +753,7 @@ function updateLightbox() {
     if (!item) return;
 
     lightboxImage.src = item.src;
-    lightboxImage.alt = `${item.category} illustration`;
+    lightboxImage.alt = item.title || `${item.category} illustration`;
 
     counter.textContent =
         `${currentIndex + 1} / ${currentImages.length}`;
@@ -637,6 +815,7 @@ document.addEventListener("keydown", event => {
     }
 
     // Keep keyboard focus inside the viewer.
+
     if (event.key === "Tab") {
         const controls = [
             closeButton,
@@ -650,8 +829,10 @@ document.addEventListener("keydown", event => {
         if (event.shiftKey && document.activeElement === first) {
             event.preventDefault();
             last.focus();
-        } else if (!event.shiftKey &&
-                   document.activeElement === last) {
+        } else if (
+            !event.shiftKey &&
+            document.activeElement === last
+        ) {
             event.preventDefault();
             first.focus();
         }
@@ -678,26 +859,29 @@ lightbox.addEventListener("touchend", event => {
     const deltaX = touchEndX - touchStartX;
     const deltaY = touchEndY - touchStartY;
 
-    if (Math.abs(deltaX) > 65 &&
-        Math.abs(deltaX) > Math.abs(deltaY)) {
-
+    if (
+        Math.abs(deltaX) > 65 &&
+        Math.abs(deltaX) > Math.abs(deltaY)
+    ) {
         if (deltaX < 0) {
             showNext();
         } else {
             showPrevious();
         }
 
-    } else if (deltaY > 110 &&
-               Math.abs(deltaY) > Math.abs(deltaX)) {
-
+    } else if (
+        deltaY > 110 &&
+        Math.abs(deltaY) > Math.abs(deltaX)
+    ) {
         closeLightbox();
     }
 
 }, { passive: true });
 
-// INITIAL GALLERY
+// INITIAL RENDER
 
 renderGallery();
+renderNotebook();
 
 </script>
 
