@@ -147,68 +147,6 @@ nav button.active::after {
     visibility: hidden;
 }
 
-/* NOTEBOOK */
-
-.notebook {
-    display: none;
-    grid-template-columns: 1fr;
-    column-gap: 0;
-    row-gap: 48px;
-    align-items: start;
-}
-
-.notebook.visible {
-    display: grid;
-}
-
-.notebook-entry {
-    min-width: 0;
-    width: 100%;
-    max-width: 720px;
-}
-
-.notebook-entry--wide {
-    grid-column: auto;
-}
-
-.notebook-image-group {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-}
-.notebook-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    cursor: zoom-in;
-    transition: opacity .3s ease;
-}
-
-.notebook-image:hover {
-    opacity: .88;
-}
-
-.notebook-image:focus-visible {
-    outline: 1px solid var(--fg);
-    outline-offset: 5px;
-}
-
-.notebook-entry h2 {
-    font-size: 13px;
-    font-weight: 500;
-    margin-top: 14px;
-    margin-bottom: 6px;
-    line-height: 1.4;
-}
-
-.notebook-entry p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.6;
-    max-width: 520px;
-}
-
 /* FOOTER */
 
 footer {
