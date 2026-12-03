@@ -67,6 +67,10 @@ header {
     text-decoration: none;
     margin-top: 4px;
     transition: color .2s ease;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
 }
 
 .email:hover {
@@ -110,7 +114,8 @@ nav button.active::after {
     background: var(--fg);
 }
 
-nav button:focus-visible {
+nav button:focus-visible,
+.email:focus-visible {
     outline: 1px solid var(--fg);
     outline-offset: 4px;
 }
@@ -245,6 +250,161 @@ footer {
     letter-spacing: .5px;
 }
 
+/* CONTACT MODAL */
+
+.contact-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(29, 29, 27, .48);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.contact-overlay.open {
+    display: flex;
+}
+
+.contact-modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--bg);
+    padding: 38px;
+    animation: modalAppear .2s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.contact-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 25px;
+    font-weight: 300;
+    cursor: pointer;
+}
+
+.contact-close:hover {
+    color: var(--fg);
+}
+
+.contact-modal h2 {
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -.4px;
+    margin-bottom: 8px;
+}
+
+.contact-intro {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label {
+    font-size: 10px;
+    letter-spacing: .8px;
+    color: var(--muted);
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    padding: 12px;
+    color: var(--fg);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color .2s ease;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    border-color: var(--fg);
+}
+
+.form-field textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: #aaa69e;
+}
+
+.send-button {
+    width: 100%;
+    margin-top: 5px;
+    padding: 13px;
+    border: 1px solid var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.send-button:hover {
+    background: transparent;
+    color: var(--fg);
+}
+
+.send-button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.form-status {
+    min-height: 18px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.form-status.success {
+    color: #527254;
+}
+
+.form-status.error {
+    color: #a34d42;
+}
+
 /* TABLET */
 
 @media (max-width: 950px) {
@@ -254,7 +414,6 @@ footer {
     }
 
     .gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 20px;
         row-gap: 35px;
     }
@@ -339,6 +498,10 @@ footer {
     .image-counter {
         bottom: 15px;
     }
+
+    .contact-modal {
+        padding: 32px 23px;
+    }
 }
 
 /* ACCESSIBILITY */
@@ -352,6 +515,7 @@ footer {
     *::before,
     *::after {
         transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
     }
 }
 </style>
@@ -365,10 +529,9 @@ footer {
         <p class="subtitle">Concept Art | Illustration</p>
     </div>
 
-    <a class="email"
-       href="mailto:guillaumeraynal.contact@gmail.com">
-       guillaumeraynal.contact@gmail.com
-    </a>
+    <button class="email" id="openContact" type="button">
+        guillaumeraynal.contact@gmail.com
+    </button>
 </header>
 
 <nav id="filters" aria-label="Portfolio categories">
@@ -397,6 +560,88 @@ footer {
     <p>© 2026 Guillaume Raynal</p>
 </footer>
 
+
+<!-- CONTACT FORM -->
+
+<div class="contact-overlay"
+     id="contactOverlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="contactTitle">
+
+    <div class="contact-modal">
+
+        <button class="contact-close"
+                id="contactClose"
+                type="button"
+                aria-label="Close contact form">×</button>
+
+        <h2 id="contactTitle">Get in touch</h2>
+
+        <p class="contact-intro">
+            Have a project in mind or just want to say hello?
+            Feel free to send me a message.
+        </p>
+
+        <form class="contact-form"
+              id="contactForm"
+              action="https://formspree.io/f/YOUR_FORM_ID"
+              method="POST">
+
+            <div class="form-field">
+                <label for="contactName">NAME</label>
+                <input
+                    type="text"
+                    id="contactName"
+                    name="name"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    required>
+            </div>
+
+            <div class="form-field">
+                <label for="contactEmail">EMAIL</label>
+                <input
+                    type="email"
+                    id="contactEmail"
+                    name="email"
+                    placeholder="your@email.com"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <div class="form-field">
+                <label for="contactMessage">MESSAGE</label>
+                <textarea
+                    id="contactMessage"
+                    name="message"
+                    placeholder="Write your message..."
+                    required></textarea>
+            </div>
+
+            <input type="hidden"
+                   name="_subject"
+                   value="New message from your portfolio">
+
+            <button class="send-button"
+                    id="sendButton"
+                    type="submit">
+                Send message
+            </button>
+
+            <p class="form-status"
+               id="formStatus"
+               role="status"
+               aria-live="polite"></p>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- IMAGE VIEWER -->
+
 <div class="lightbox"
      id="lightbox"
      role="dialog"
@@ -421,6 +666,7 @@ footer {
 
 </div>
 
+
 <script>
 
 // IMAGE COLLECTIONS
@@ -443,6 +689,9 @@ const categories = {
     }
 
 };
+
+
+// ELEMENTS
 
 const gallery = document.getElementById("gallery");
 const filters = document.querySelectorAll("#filters button");
@@ -579,7 +828,7 @@ filters.forEach(button => {
 });
 
 
-// LIGHTBOX
+// IMAGE VIEWER
 
 function openLightbox() {
 
@@ -593,7 +842,6 @@ function openLightbox() {
     closeButton.focus();
 
 }
-
 
 function closeLightbox() {
 
@@ -610,7 +858,6 @@ function closeLightbox() {
 
 }
 
-
 function updateLightbox() {
 
     const item = currentImages[currentIndex];
@@ -625,7 +872,6 @@ function updateLightbox() {
 
 }
 
-
 function showNext() {
 
     if (!currentImages.length) return;
@@ -636,7 +882,6 @@ function showNext() {
     updateLightbox();
 
 }
-
 
 function showPrevious() {
 
@@ -651,7 +896,7 @@ function showPrevious() {
 }
 
 
-// BUTTONS
+// LIGHTBOX BUTTONS
 
 closeButton.addEventListener("click", closeLightbox);
 
@@ -673,7 +918,7 @@ lightbox.addEventListener("click", event => {
 });
 
 
-// KEYBOARD NAVIGATION
+// LIGHTBOX KEYBOARD NAVIGATION
 
 document.addEventListener("keydown", event => {
 
@@ -722,7 +967,7 @@ document.addEventListener("keydown", event => {
 });
 
 
-// MOBILE TOUCH NAVIGATION
+// MOBILE IMAGE NAVIGATION
 
 let touchStartX = 0;
 let touchStartY = 0;
@@ -733,7 +978,6 @@ lightbox.addEventListener("touchstart", event => {
     touchStartY = event.touches[0].clientY;
 
 }, { passive: true });
-
 
 lightbox.addEventListener("touchend", event => {
 
@@ -764,6 +1008,175 @@ lightbox.addEventListener("touchend", event => {
     }
 
 }, { passive: true });
+
+
+// CONTACT FORM
+
+const contactOverlay = document.getElementById("contactOverlay");
+const contactForm = document.getElementById("contactForm");
+const contactOpen = document.getElementById("openContact");
+const contactClose = document.getElementById("contactClose");
+const sendButton = document.getElementById("sendButton");
+const formStatus = document.getElementById("formStatus");
+
+let contactPreviousFocus = null;
+
+
+// OPEN CONTACT WINDOW
+
+function openContactForm() {
+
+    contactPreviousFocus = document.activeElement;
+
+    contactOverlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+
+    document.getElementById("contactName").focus();
+
+}
+
+
+// CLOSE CONTACT WINDOW
+
+function closeContactForm() {
+
+    if (!contactOverlay.classList.contains("open")) return;
+
+    contactOverlay.classList.remove("open");
+    document.body.style.overflow = "";
+
+    if (contactPreviousFocus) {
+        contactPreviousFocus.focus();
+    }
+
+}
+
+
+// CONTACT BUTTONS
+
+contactOpen.addEventListener("click", openContactForm);
+
+contactClose.addEventListener("click", closeContactForm);
+
+
+// CLICK OUTSIDE CONTACT WINDOW
+
+contactOverlay.addEventListener("click", event => {
+
+    if (event.target === contactOverlay) {
+        closeContactForm();
+    }
+
+});
+
+
+// CONTACT KEYBOARD ACCESSIBILITY
+
+contactOverlay.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeContactForm();
+    }
+
+    if (event.key === "Tab") {
+
+        const controls = [
+            document.getElementById("contactName"),
+            document.getElementById("contactEmail"),
+            document.getElementById("contactMessage"),
+            sendButton,
+            contactClose
+        ];
+
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+
+            event.preventDefault();
+            last.focus();
+
+        } else if (
+            !event.shiftKey &&
+            document.activeElement === last
+        ) {
+
+            event.preventDefault();
+            first.focus();
+
+        }
+
+    }
+
+});
+
+
+// SEND CONTACT FORM
+
+contactForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!contactForm.reportValidity()) return;
+
+    sendButton.disabled = true;
+    sendButton.textContent = "Sending...";
+
+    formStatus.textContent = "";
+    formStatus.className = "form-status";
+
+    try {
+
+        const response = await fetch(contactForm.action, {
+
+            method: "POST",
+
+            body: new FormData(contactForm),
+
+            headers: {
+                "Accept": "application/json"
+            }
+
+        });
+
+        if (response.ok) {
+
+            contactForm.reset();
+
+            formStatus.textContent =
+                "Thank you! Your message has been sent.";
+
+            formStatus.classList.add("success");
+
+            sendButton.textContent = "Message sent";
+
+            setTimeout(() => {
+                closeContactForm();
+                sendButton.disabled = false;
+                sendButton.textContent = "Send message";
+                formStatus.textContent = "";
+                formStatus.className = "form-status";
+            }, 2500);
+
+        } else {
+
+            throw new Error("Submission failed");
+
+        }
+
+    } catch (error) {
+
+        formStatus.textContent =
+            "Something went wrong. Please try again or email me directly.";
+
+        formStatus.classList.add("error");
+
+        sendButton.disabled = false;
+        sendButton.textContent = "Send message";
+
+    }
+
+});
 
 
 // INITIAL RENDER
