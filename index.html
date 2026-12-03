@@ -151,8 +151,8 @@ nav button.active::after {
 
 .notebook {
     display: none;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 24px;
+    grid-template-columns: 1fr;
+    column-gap: 0;
     row-gap: 48px;
     align-items: start;
 }
@@ -163,12 +163,11 @@ nav button.active::after {
 
 .notebook-entry {
     min-width: 0;
+    width: 100%;
 }
 
-/* A post with two images can use the full width */
-
 .notebook-entry--wide {
-    grid-column: 1 / -1;
+    grid-column: auto;
 }
 
 .notebook-image-group {
@@ -315,15 +314,15 @@ footer {
         padding-right: 4%;
     }
 
-    .gallery,
-    .notebook {
+    .gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 20px;
         row-gap: 35px;
     }
 
-    .notebook-entry--wide {
-        grid-column: 1 / -1;
+    .notebook {
+        grid-template-columns: 1fr;
+        row-gap: 35px;
     }
 }
 
@@ -361,15 +360,15 @@ footer {
         display: none;
     }
 
-    .gallery,
-    .notebook {
+    .gallery {
         grid-template-columns: 1fr;
         column-gap: 0;
         row-gap: 22px;
     }
 
-    .notebook-entry--wide {
-        grid-column: auto;
+    .notebook {
+        grid-template-columns: 1fr;
+        row-gap: 22px;
     }
 
     .notebook-image-group {
