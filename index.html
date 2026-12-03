@@ -110,6 +110,11 @@ nav button.active::after {
     background: var(--fg);
 }
 
+nav button:focus-visible {
+    outline: 1px solid var(--fg);
+    outline-offset: 4px;
+}
+
 /* GALLERY */
 
 .gallery {
@@ -141,10 +146,6 @@ nav button.active::after {
 .artwork:focus-visible {
     outline: 1px solid var(--fg);
     outline-offset: 5px;
-}
-
-.artwork img:not([src]) {
-    visibility: hidden;
 }
 
 /* FOOTER */
@@ -257,11 +258,6 @@ footer {
         column-gap: 20px;
         row-gap: 35px;
     }
-
-    .notebook {
-        grid-template-columns: 1fr;
-        row-gap: 35px;
-    }
 }
 
 /* MOBILE */
@@ -304,22 +300,8 @@ footer {
         row-gap: 22px;
     }
 
-    .notebook {
-        grid-template-columns: 1fr;
-        row-gap: 22px;
-    }
-
-    .notebook-image-group {
-        gap: 10px;
-    }
-
-    .artwork:hover img,
-    .notebook-image:hover {
+    .artwork:hover img {
         opacity: 1;
-    }
-
-    .notebook-entry h2 {
-        margin-top: 11px;
     }
 
     footer {
@@ -390,6 +372,7 @@ footer {
 </header>
 
 <nav id="filters" aria-label="Portfolio categories">
+
     <button class="active"
             data-category="all"
             aria-pressed="true">All</button>
@@ -403,13 +386,10 @@ footer {
     <button data-category="gestures"
             aria-pressed="false">Gestures</button>
 
-    <button data-category="notebook"
-            aria-pressed="false">Notebook</button>
 </nav>
 
 <main>
     <section class="gallery" id="gallery"></section>
-    <section class="notebook" id="notebook"></section>
 </main>
 
 <footer>
@@ -438,6 +418,7 @@ footer {
             aria-label="Next image">›</button>
 
     <span class="image-counter" id="counter"></span>
+
 </div>
 
 <script>
@@ -445,6 +426,7 @@ footer {
 // IMAGE COLLECTIONS
 
 const categories = {
+
     illustration: {
         first: 7,
         last: 1
@@ -459,43 +441,10 @@ const categories = {
         first: 48,
         last: 6
     }
-};
 
-// NOTEBOOK POSTS
-
-const notebookData = {
-    first: 4,
-    last: 1,
-
-    posts: {
-        1: {
-            title: "Mushroom day",
-            text: "My roomates went mushroom picking. Looks delicious!"
-        },
-
-        2: {
-            title: "Acrylic Painting study",
-            text: "A study after Sargent to learn about edges. Happy with the palette so far!"
-        },
-
-        3: {
-            title: "Crystals Clay",
-            text: "I bought second-hand Monster Clay. This is my second attempt, today sculpting these quartz crystals. Thinking of the rock shops of Arkansas, USA.",
-            images: [
-                "notebook/3.webp",
-                "notebook/3-2.webp"
-            ]
-        },
-
-        4: {
-            title: "The soap dish",
-            text: "Here's the soap dish, which looks like an artefact from our forgotten civilisation!"
-        }
-    }
 };
 
 const gallery = document.getElementById("gallery");
-const notebook = document.getElementById("notebook");
 const filters = document.querySelectorAll("#filters button");
 
 const lightbox = document.getElementById("lightbox");
@@ -508,35 +457,45 @@ let previousFocus = null;
 
 const closeButton = document.getElementById("close");
 
+
 // GENERATE PORTFOLIO IMAGE PATHS
 
 function getImages(category) {
+
     const data = categories[category];
     const images = [];
 
     for (let i = data.first; i >= data.last; i--) {
+
         images.push({
             category,
             src: `${category}/${i}.webp`
         });
+
     }
 
     return images;
 }
 
+
 // RENDER PORTFOLIO GALLERY
 
 function renderGallery(category = "all") {
+
     gallery.innerHTML = "";
 
     let images = [];
 
     if (category === "all") {
+
         Object.keys(categories).forEach(key => {
             images = images.concat(getImages(key));
         });
+
     } else {
+
         images = getImages(category);
+
     }
 
     const uniqueImages = [
@@ -550,6 +509,7 @@ function renderGallery(category = "all") {
 
         container.tabIndex = 0;
         container.setAttribute("role", "button");
+
         container.setAttribute(
             "aria-label",
             `View ${item.category} artwork ${item.src.split("/").pop()}`
@@ -566,150 +526,63 @@ function renderGallery(category = "all") {
         gallery.appendChild(container);
 
         function openItem() {
+
             currentImages = uniqueImages;
             currentIndex = index;
+
             openLightbox();
+
         }
 
         container.addEventListener("click", openItem);
 
         container.addEventListener("keydown", event => {
+
             if (event.key === "Enter" || event.key === " ") {
+
                 event.preventDefault();
                 openItem();
+
             }
+
         });
 
         img.addEventListener("error", () => {
             container.remove();
         });
+
     });
+
 }
 
-// RENDER NOTEBOOK
-
-let notebookImages = [];
-
-function renderNotebook() {
-    notebook.innerHTML = "";
-    notebookImages = [];
-
-    for (let i = notebookData.first; i >= notebookData.last; i--) {
-
-        const post = notebookData.posts[i];
-
-        if (!post) continue;
-
-        const imagePaths = post.images || [`notebook/${i}.webp`];
-
-        const entry = document.createElement("article");
-        entry.className = "notebook-entry";
-
-        if (imagePaths.length > 1) {
-            entry.classList.add("notebook-entry--wide");
-        }
-
-        const imageGroup = document.createElement("div");
-
-        if (imagePaths.length > 1) {
-            imageGroup.className = "notebook-image-group";
-        }
-
-        imagePaths.forEach((src, imageIndex) => {
-
-            const item = {
-                category: "notebook",
-                src,
-                title: post.title
-            };
-
-            notebookImages.push(item);
-
-            const img = document.createElement("img");
-            img.className = "notebook-image";
-            img.src = src;
-            img.alt = imageIndex === 0 && imagePaths.length > 1
-                ? `${post.title} — behind the scenes`
-                : post.title;
-            img.loading = "lazy";
-            img.decoding = "async";
-            img.tabIndex = 0;
-            img.setAttribute("role", "button");
-            img.setAttribute("aria-label", `Open ${post.title}, image ${imageIndex + 1}`);
-
-            imageGroup.appendChild(img);
-
-            function openItem() {
-                currentImages = notebookImages;
-                currentIndex = notebookImages.indexOf(item);
-                openLightbox();
-            }
-
-            img.addEventListener("click", openItem);
-
-            img.addEventListener("keydown", event => {
-                if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    openItem();
-                }
-            });
-
-            img.addEventListener("error", () => {
-                img.remove();
-
-                notebookImages = notebookImages.filter(
-                    image => image !== item
-                );
-
-                if (imageGroup.children.length === 0) {
-                    entry.remove();
-                }
-            });
-        });
-
-        const title = document.createElement("h2");
-        title.textContent = post.title;
-
-        const text = document.createElement("p");
-        text.textContent = post.text;
-
-        entry.appendChild(imageGroup);
-        entry.appendChild(title);
-        entry.appendChild(text);
-
-        notebook.appendChild(entry);
-    }
-}
 
 // CATEGORY FILTERS
 
 filters.forEach(button => {
+
     button.addEventListener("click", () => {
 
         filters.forEach(item => {
+
             item.classList.remove("active");
             item.setAttribute("aria-pressed", "false");
+
         });
 
         button.classList.add("active");
         button.setAttribute("aria-pressed", "true");
 
-        const category = button.dataset.category;
+        renderGallery(button.dataset.category);
 
-        if (category === "notebook") {
-            gallery.style.display = "none";
-            notebook.classList.add("visible");
-        } else {
-            notebook.classList.remove("visible");
-            gallery.style.display = "grid";
-            renderGallery(category);
-        }
     });
+
 });
+
 
 // LIGHTBOX
 
 function openLightbox() {
+
     previousFocus = document.activeElement;
 
     lightbox.classList.add("open");
@@ -718,42 +591,55 @@ function openLightbox() {
     updateLightbox();
 
     closeButton.focus();
+
 }
 
+
 function closeLightbox() {
+
     if (!lightbox.classList.contains("open")) return;
 
     lightbox.classList.remove("open");
     lightboxImage.src = "";
+
     document.body.style.overflow = "";
 
     if (previousFocus) {
         previousFocus.focus();
     }
+
 }
 
+
 function updateLightbox() {
+
     const item = currentImages[currentIndex];
 
     if (!item) return;
 
     lightboxImage.src = item.src;
-    lightboxImage.alt = item.title || `${item.category} illustration`;
+    lightboxImage.alt = `${item.category} illustration`;
 
     counter.textContent =
         `${currentIndex + 1} / ${currentImages.length}`;
+
 }
 
+
 function showNext() {
+
     if (!currentImages.length) return;
 
     currentIndex =
         (currentIndex + 1) % currentImages.length;
 
     updateLightbox();
+
 }
 
+
 function showPrevious() {
+
     if (!currentImages.length) return;
 
     currentIndex =
@@ -761,7 +647,9 @@ function showPrevious() {
         % currentImages.length;
 
     updateLightbox();
+
 }
+
 
 // BUTTONS
 
@@ -773,13 +661,17 @@ document.getElementById("next")
 document.getElementById("prev")
     .addEventListener("click", showPrevious);
 
+
 // CLICK OUTSIDE IMAGE
 
 lightbox.addEventListener("click", event => {
+
     if (event.target === lightbox) {
         closeLightbox();
     }
+
 });
+
 
 // KEYBOARD NAVIGATION
 
@@ -800,6 +692,7 @@ document.addEventListener("keydown", event => {
     }
 
     if (event.key === "Tab") {
+
         const controls = [
             closeButton,
             document.getElementById("prev"),
@@ -810,17 +703,24 @@ document.addEventListener("keydown", event => {
         const last = controls[controls.length - 1];
 
         if (event.shiftKey && document.activeElement === first) {
+
             event.preventDefault();
             last.focus();
+
         } else if (
             !event.shiftKey &&
             document.activeElement === last
         ) {
+
             event.preventDefault();
             first.focus();
+
         }
+
     }
+
 });
+
 
 // MOBILE TOUCH NAVIGATION
 
@@ -834,6 +734,7 @@ lightbox.addEventListener("touchstart", event => {
 
 }, { passive: true });
 
+
 lightbox.addEventListener("touchend", event => {
 
     const touchEndX = event.changedTouches[0].clientX;
@@ -846,6 +747,7 @@ lightbox.addEventListener("touchend", event => {
         Math.abs(deltaX) > 65 &&
         Math.abs(deltaX) > Math.abs(deltaY)
     ) {
+
         if (deltaX < 0) {
             showNext();
         } else {
@@ -856,15 +758,17 @@ lightbox.addEventListener("touchend", event => {
         deltaY > 110 &&
         Math.abs(deltaY) > Math.abs(deltaX)
     ) {
+
         closeLightbox();
+
     }
 
 }, { passive: true });
 
+
 // INITIAL RENDER
 
 renderGallery();
-renderNotebook();
 
 </script>
 
