@@ -1,17 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f3ee">
-<meta name="description" content="Guillaume Raynal — Digital Art">
 
 <title>Guillaume Raynal — Digital Art</title>
 
 <style>
-
 :root {
     --bg: #f5f3ee;
     --fg: #292824;
@@ -25,29 +22,34 @@
     padding: 0;
 }
 
-html {
-    scroll-behavior: smooth;
+html, body {
+    width: 100%;
+    min-height: 100%;
 }
 
 body {
     min-height: 100vh;
+    min-height: 100svh;
     background: var(--bg);
     color: var(--fg);
     font-family: Arial, Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
-    padding: 35px 5.5% 25px;
+
     display: flex;
     flex-direction: column;
+
+    padding: 28px 4%;
 }
 
 /* HEADER */
 
 header {
+    width: 100%;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 25px;
-    margin-bottom: 30px;
+    gap: 20px;
+    flex-shrink: 0;
 }
 
 .identity h1 {
@@ -63,7 +65,6 @@ header {
 }
 
 .contact-link {
-    display: inline-block;
     color: var(--muted);
     font-size: 12px;
     text-decoration: none;
@@ -75,91 +76,111 @@ header {
     color: var(--fg);
 }
 
-/* ARTWORK */
+/* FULL SCREEN ARTWORK */
 
 main {
     flex: 1;
+    width: 100%;
+    min-height: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 400px;
+
+    padding: 22px 0;
 }
 
 .artwork {
     width: 100%;
+    height: 100%;
+
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 }
 
 .artwork img {
     display: block;
+
     width: 100%;
-    max-width: 1400px;
-    max-height: 78vh;
-    height: auto;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
     object-fit: contain;
+    object-position: center;
 }
 
 /* FOOTER */
 
 footer {
+    width: 100%;
+    flex-shrink: 0;
+
     display: flex;
     flex-direction: column;
     gap: 7px;
-    margin-top: 30px;
-    padding-top: 17px;
+
+    padding-top: 14px;
     border-top: 1px solid var(--line);
+
     color: var(--muted);
     font-size: 11px;
     line-height: 1.5;
 }
 
-/* MOBILE */
+/* LARGE SCREENS */
 
-@media (max-width: 600px) {
-
+@media (min-width: 1200px) {
     body {
-        padding: 25px 17px 22px;
+        padding: 32px 4%;
     }
 
-    header {
-        flex-direction: column;
-        gap: 15px;
-        margin-bottom: 20px;
+    main {
+        padding: 20px 0;
     }
 
     .identity h1 {
-        font-size: 20px;
+        font-size: 21px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    body {
+        padding: 22px 17px;
+    }
+
+    header {
+        gap: 12px;
+    }
+
+    .identity h1 {
+        font-size: 19px;
     }
 
     .contact-link {
         font-size: 11px;
+        overflow-wrap: anywhere;
+        text-align: right;
     }
 
     main {
-        min-height: 300px;
-    }
-
-    .artwork img {
-        max-height: 72vh;
+        padding: 20px 0;
     }
 
     footer {
-        margin-top: 65px;
+        font-size: 10px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
     *, *::before, *::after {
-        transition-duration: .01ms !important;
+        transition: none;
     }
 }
-
 </style>
 </head>
 
@@ -173,30 +194,25 @@ footer {
     </div>
 
     <a class="contact-link"
-       href="mailto:YOUR_EMAIL_HERE">
-        YOUR_EMAIL_HERE
+       href="mailto:guillaumeraynal.contact@gmail.com">
+        guillaumeraynal.contact@gmail.com
     </a>
 
 </header>
 
 <main>
 
-    <section class="artwork" aria-label="Selected artwork">
-
+    <section class="artwork">
         <img
             src="illustration/7.webp"
-            alt="Selected digital artwork by Guillaume Raynal">
-
+            alt="Selected artwork by Guillaume Raynal">
     </section>
 
 </main>
 
 <footer>
-
     <p>All work shown here has been done without generative AI.</p>
-
     <p>© 2027 Guillaume Raynal</p>
-
 </footer>
 
 </body>
