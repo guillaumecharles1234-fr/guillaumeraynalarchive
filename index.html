@@ -23,17 +23,13 @@
     padding: 0;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     min-height: 100vh;
     background: var(--bg);
     color: var(--fg);
     font-family: Arial, Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
-    padding: 42px 5.5% 30px;
+    padding: 35px 5.5% 25px;
     display: flex;
     flex-direction: column;
 }
@@ -43,12 +39,11 @@ header {
     align-items: flex-start;
     justify-content: space-between;
     gap: 25px;
-    margin-bottom: 54px;
+    margin-bottom: 30px;
 }
 
 .identity h1 {
     font-size: 21px;
-    line-height: 1.2;
     font-weight: 500;
     letter-spacing: -.7px;
 }
@@ -59,50 +54,179 @@ header {
     margin-top: 7px;
 }
 
-.contact-link {
-    display: inline-block;
+.contact-button {
+    border: 0;
+    background: transparent;
     color: var(--muted);
+    font-family: inherit;
     font-size: 12px;
-    text-decoration: none;
+    cursor: pointer;
     margin-top: 4px;
     transition: color .2s ease;
 }
 
-.contact-link:hover {
+.contact-button:hover {
     color: var(--fg);
 }
 
+/* ARTWORK */
+
 main {
-    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
 }
 
 .artwork {
     width: 100%;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
 }
 
 .artwork img {
     display: block;
     width: 100%;
-    max-width: 1050px;
-    max-height: 72vh;
+    max-width: 1400px;
+    max-height: 78vh;
     height: auto;
     object-fit: contain;
 }
+
+/* FOOTER */
 
 footer {
     display: flex;
     flex-direction: column;
     gap: 7px;
-    margin-top: auto;
-    padding-top: 20px;
+    margin-top: 30px;
+    padding-top: 17px;
     border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: 11px;
     line-height: 1.5;
 }
+
+/* CONTACT WINDOW */
+
+.contact-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(29, 29, 27, .45);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.contact-overlay.open {
+    display: flex;
+}
+
+.contact-modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: var(--bg);
+    padding: 40px;
+    animation: appear .2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.contact-close {
+    position: absolute;
+    top: 13px;
+    right: 17px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.contact-modal h2 {
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 9px;
+}
+
+.contact-intro {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 27px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .8px;
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: transparent;
+    padding: 12px;
+    color: var(--fg);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    border-color: var(--fg);
+}
+
+.form-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.send-button {
+    padding: 13px;
+    border: 1px solid var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.send-button:hover {
+    background: transparent;
+    color: var(--fg);
+}
+
+/* MOBILE */
 
 @media (max-width: 600px) {
     body {
@@ -110,34 +234,27 @@ footer {
     }
 
     header {
-        margin-bottom: 39px;
         flex-direction: column;
-        gap: 14px;
+        gap: 15px;
+        margin-bottom: 20px;
     }
 
-    .identity h1 {
-        font-size: 20px;
-    }
-
-    .contact-link {
-        font-size: 11px;
+    main {
+        min-height: 300px;
     }
 
     .artwork img {
-        max-height: 68vh;
+        max-height: 72vh;
     }
 
-    footer {
-        margin-top: 65px;
+    .contact-modal {
+        padding: 35px 23px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
     *, *::before, *::after {
+        animation-duration: .01ms !important;
         transition-duration: .01ms !important;
     }
 }
@@ -152,20 +269,16 @@ footer {
         <p class="subtitle">Digital Art</p>
     </div>
 
-    <a class="contact-link"
-       href="mailto:guillaumeraynal.contact@gmail.com">
-        Contact · guillaumeraynal.contact@gmail.com
-    </a>
+    <button class="contact-button" id="openContact" type="button">
+        Contact
+    </button>
 </header>
 
 <main>
-    <section class="artwork" aria-label="Selected artwork">
-
-        <!-- Your single selected image -->
+    <section class="artwork">
         <img
             src="illustration/7.webp"
             alt="Selected digital artwork by Guillaume Raynal">
-
     </section>
 </main>
 
@@ -173,6 +286,106 @@ footer {
     <p>All work shown here has been done without generative AI.</p>
     <p>© 2026 Guillaume Raynal</p>
 </footer>
+
+<!-- CONTACT WINDOW -->
+
+<div class="contact-overlay" id="contactOverlay">
+
+    <div class="contact-modal" role="dialog"
+         aria-modal="true" aria-labelledby="contactTitle">
+
+        <button class="contact-close" id="closeContact"
+                type="button" aria-label="Close">×</button>
+
+        <h2 id="contactTitle">Get in touch</h2>
+
+        <p class="contact-intro">
+            Have a project in mind or just want to say hello?
+            Feel free to send me a message.
+        </p>
+
+        <form class="contact-form" id="contactForm">
+
+            <div class="form-field">
+                <label for="name">NAME</label>
+                <input type="text" id="name"
+                       placeholder="Your name" required>
+            </div>
+
+            <div class="form-field">
+                <label for="email">EMAIL</label>
+                <input type="email" id="email"
+                       placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-field">
+                <label for="message">MESSAGE</label>
+                <textarea id="message"
+                          placeholder="Write your message..."
+                          required></textarea>
+            </div>
+
+            <button class="send-button" type="submit">
+                Send message
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<script>
+const overlay = document.getElementById("contactOverlay");
+const openButton = document.getElementById("openContact");
+const closeButton = document.getElementById("closeContact");
+const form = document.getElementById("contactForm");
+
+function openContact() {
+    overlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("name").focus();
+}
+
+function closeContact() {
+    overlay.classList.remove("open");
+    document.body.style.overflow = "";
+    openButton.focus();
+}
+
+openButton.addEventListener("click", openContact);
+closeButton.addEventListener("click", closeContact);
+
+overlay.addEventListener("click", function(event) {
+    if (event.target === overlay) {
+        closeContact();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && overlay.classList.contains("open")) {
+        closeContact();
+    }
+});
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    const subject = encodeURIComponent("Message from your portfolio");
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\n" + message
+    );
+
+    window.location.href =
+        "mailto:guillaumeraynal.contact@gmail.com" +
+        "?subject=" + subject +
+        "&body=" + body;
+});
+</script>
 
 </body>
 </html>
