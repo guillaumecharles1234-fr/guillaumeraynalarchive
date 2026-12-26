@@ -1,19 +1,22 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f3ee">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="description" content="Guillaume Raynal — Digital Art">
 
 <title>Guillaume Raynal — Digital Art</title>
 
 <style>
+
 :root {
-    --bg: #f5f3ee;
-    --fg: #292824;
-    --muted: #89867e;
-    --line: #dedbd3;
+    --bg: #0b0b0b;
+    --fg: #eeeeee;
+    --muted: #888888;
+    --line: #292929;
 }
 
 * {
@@ -30,8 +33,10 @@ html, body {
 body {
     min-height: 100vh;
     min-height: 100svh;
+
     background: var(--bg);
     color: var(--fg);
+
     font-family: Arial, Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
 
@@ -45,9 +50,11 @@ body {
 
 header {
     width: 100%;
+
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
+
     gap: 20px;
     flex-shrink: 0;
 }
@@ -69,6 +76,7 @@ header {
     font-size: 12px;
     text-decoration: none;
     margin-top: 4px;
+
     transition: color .2s ease;
 }
 
@@ -76,7 +84,7 @@ header {
     color: var(--fg);
 }
 
-/* FULL SCREEN ARTWORK */
+/* ARTWORK */
 
 main {
     flex: 1;
@@ -140,10 +148,6 @@ footer {
     main {
         padding: 20px 0;
     }
-
-    .identity h1 {
-        font-size: 21px;
-    }
 }
 
 /* MOBILE */
@@ -176,11 +180,14 @@ footer {
     }
 }
 
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         transition: none;
     }
 }
+
 </style>
 </head>
 
@@ -211,8 +218,11 @@ footer {
 </main>
 
 <footer>
+
     <p>All work shown here has been done without generative AI.</p>
+
     <p>© 2027 Guillaume Raynal</p>
+
 </footer>
 
 </body>
