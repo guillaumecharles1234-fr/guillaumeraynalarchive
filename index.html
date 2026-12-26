@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +11,7 @@
 <title>Guillaume Raynal — Digital Art</title>
 
 <style>
+
 :root {
     --bg: #f5f3ee;
     --fg: #292824;
@@ -23,6 +25,10 @@
     padding: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     min-height: 100vh;
     background: var(--bg);
@@ -33,6 +39,8 @@ body {
     display: flex;
     flex-direction: column;
 }
+
+/* HEADER */
 
 header {
     display: flex;
@@ -54,18 +62,16 @@ header {
     margin-top: 7px;
 }
 
-.contact-button {
-    border: 0;
-    background: transparent;
+.contact-link {
+    display: inline-block;
     color: var(--muted);
-    font-family: inherit;
     font-size: 12px;
-    cursor: pointer;
+    text-decoration: none;
     margin-top: 4px;
     transition: color .2s ease;
 }
 
-.contact-button:hover {
+.contact-link:hover {
     color: var(--fg);
 }
 
@@ -109,126 +115,10 @@ footer {
     line-height: 1.5;
 }
 
-/* CONTACT WINDOW */
-
-.contact-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(29, 29, 27, .45);
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.contact-overlay.open {
-    display: flex;
-}
-
-.contact-modal {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    background: var(--bg);
-    padding: 40px;
-    animation: appear .2s ease;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.contact-close {
-    position: absolute;
-    top: 13px;
-    right: 17px;
-    border: 0;
-    background: none;
-    color: var(--muted);
-    font-size: 25px;
-    cursor: pointer;
-}
-
-.contact-modal h2 {
-    font-size: 19px;
-    font-weight: 500;
-    margin-bottom: 9px;
-}
-
-.contact-intro {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.6;
-    margin-bottom: 27px;
-}
-
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 17px;
-}
-
-.form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.form-field label {
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: .8px;
-}
-
-.form-field input,
-.form-field textarea {
-    width: 100%;
-    border: 1px solid var(--line);
-    background: transparent;
-    padding: 12px;
-    color: var(--fg);
-    font-family: inherit;
-    font-size: 13px;
-    outline: none;
-}
-
-.form-field input:focus,
-.form-field textarea:focus {
-    border-color: var(--fg);
-}
-
-.form-field textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-.send-button {
-    padding: 13px;
-    border: 1px solid var(--fg);
-    background: var(--fg);
-    color: var(--bg);
-    font-family: inherit;
-    font-size: 12px;
-    cursor: pointer;
-    transition: background .2s, color .2s;
-}
-
-.send-button:hover {
-    background: transparent;
-    color: var(--fg);
-}
-
 /* MOBILE */
 
 @media (max-width: 600px) {
+
     body {
         padding: 25px 17px 22px;
     }
@@ -239,6 +129,14 @@ footer {
         margin-bottom: 20px;
     }
 
+    .identity h1 {
+        font-size: 20px;
+    }
+
+    .contact-link {
+        font-size: 11px;
+    }
+
     main {
         min-height: 300px;
     }
@@ -247,145 +145,59 @@ footer {
         max-height: 72vh;
     }
 
-    .contact-modal {
-        padding: 35px 23px;
+    footer {
+        margin-top: 65px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
     *, *::before, *::after {
-        animation-duration: .01ms !important;
         transition-duration: .01ms !important;
     }
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
+
     <div class="identity">
         <h1>Guillaume Raynal</h1>
         <p class="subtitle">Digital Art</p>
     </div>
 
-    <button class="contact-button" id="openContact" type="button">
-        Contact
-    </button>
+    <a class="contact-link"
+       href="mailto:YOUR_EMAIL_HERE">
+        YOUR_EMAIL_HERE
+    </a>
+
 </header>
 
 <main>
-    <section class="artwork">
+
+    <section class="artwork" aria-label="Selected artwork">
+
         <img
             src="illustration/7.webp"
             alt="Selected digital artwork by Guillaume Raynal">
+
     </section>
+
 </main>
 
 <footer>
+
     <p>All work shown here has been done without generative AI.</p>
-    <p>© 2026 Guillaume Raynal</p>
+
+    <p>© 2027 Guillaume Raynal</p>
+
 </footer>
-
-<!-- CONTACT WINDOW -->
-
-<div class="contact-overlay" id="contactOverlay">
-
-    <div class="contact-modal" role="dialog"
-         aria-modal="true" aria-labelledby="contactTitle">
-
-        <button class="contact-close" id="closeContact"
-                type="button" aria-label="Close">×</button>
-
-        <h2 id="contactTitle">Get in touch</h2>
-
-        <p class="contact-intro">
-            Have a project in mind or just want to say hello?
-            Feel free to send me a message.
-        </p>
-
-        <form class="contact-form" id="contactForm">
-
-            <div class="form-field">
-                <label for="name">NAME</label>
-                <input type="text" id="name"
-                       placeholder="Your name" required>
-            </div>
-
-            <div class="form-field">
-                <label for="email">EMAIL</label>
-                <input type="email" id="email"
-                       placeholder="your@email.com" required>
-            </div>
-
-            <div class="form-field">
-                <label for="message">MESSAGE</label>
-                <textarea id="message"
-                          placeholder="Write your message..."
-                          required></textarea>
-            </div>
-
-            <button class="send-button" type="submit">
-                Send message
-            </button>
-
-        </form>
-    </div>
-</div>
-
-<script>
-const overlay = document.getElementById("contactOverlay");
-const openButton = document.getElementById("openContact");
-const closeButton = document.getElementById("closeContact");
-const form = document.getElementById("contactForm");
-
-function openContact() {
-    overlay.classList.add("open");
-    document.body.style.overflow = "hidden";
-    document.getElementById("name").focus();
-}
-
-function closeContact() {
-    overlay.classList.remove("open");
-    document.body.style.overflow = "";
-    openButton.focus();
-}
-
-openButton.addEventListener("click", openContact);
-closeButton.addEventListener("click", closeContact);
-
-overlay.addEventListener("click", function(event) {
-    if (event.target === overlay) {
-        closeContact();
-    }
-});
-
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape" && overlay.classList.contains("open")) {
-        closeContact();
-    }
-});
-
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const message = document.getElementById("message").value;
-
-    const subject = encodeURIComponent("Message from your portfolio");
-    const body = encodeURIComponent(
-        "Name: " + name +
-        "\nEmail: " + email +
-        "\n\n" + message
-    );
-
-    window.location.href =
-        "mailto:guillaumeraynal.contact@gmail.com" +
-        "?subject=" + subject +
-        "&body=" + body;
-});
-</script>
 
 </body>
 </html>
